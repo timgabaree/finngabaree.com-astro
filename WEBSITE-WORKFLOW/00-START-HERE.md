@@ -48,3 +48,7 @@ Each step is separate. Clicking a step does not automatically execute later step
 - **Missing saved upload?** Run step 05 again. It must complete before step 06 can publish.
 - **Source changed after upload?** Commit, push and upload the updated revision. A newer GitHub commit does not change a saved Cloudflare version.
 - **Live check failed?** Record the error and inspect the page. Do not blindly rerun the publishing action. Cloudflare keeps prior versions for a separately reviewed rollback.
+
+## IndexNow
+
+Run `npm run site:verify` after each successful production deployment from the release checkout. Verification checks the public key and sitemap before notifying IndexNow. Keep the ignored .website-workflow-local directory between releases. A new checkout submits the full sitemap once. Later runs send added, changed and removed pages. HTTP 202 means key validation is pending. On failure, retry verification without republishing.
