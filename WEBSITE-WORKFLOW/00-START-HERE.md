@@ -52,3 +52,7 @@ Each step is separate. Clicking a step does not automatically execute later step
 ## IndexNow
 
 Run `npm run site:verify` after each successful production deployment from the release checkout. Verification checks the public key and sitemap before notifying IndexNow. Keep the ignored .website-workflow-local directory between releases. A new checkout submits the full sitemap once. Later runs send added, changed and removed pages. HTTP 202 means key validation is pending. On failure, retry verification without republishing.
+
+## Maintaining the page guide
+
+Review [design and operations](../docs/SITE.md) and [the 3-page inventory](../docs/PAGES.md) when changing the site. For each added URL record its visitor purpose, editing location and expected next action. Update the canonical and both sitemaps. Compare the live XML with the release build and inspect the changed HTML in a browser. Refresh dated counts after verification. A documentation-only commit can follow a published revision without changing the running site.

@@ -1,8 +1,14 @@
-# Finn Gabaree — Astro
+# Finn Gabaree
 
-Personal website introducing interests in creativity, technology, gaming, learning, and projects.
+Visitors should be able to find Finn’s newest work without having to learn a complicated menu. A small set of pages and a shared content file let the site grow as projects are ready to share.
 
-Live site: [finngabaree.com](https://finngabaree.com/).
+Finn’s site introduces creative projects, technology, games, learning and exploration. The three-page design gives readers a quick introduction and a direct route to privacy information.
+
+[Visit the website](https://finngabaree.com/) · [Browse all 3 public pages](docs/PAGES.md) · [Read the engineering notes](docs/SITE.md) · [Release checklist](WEBSITE-WORKFLOW/00-START-HERE.md)
+
+## What we verified
+
+On December 23, 2026, we checked every canonical page against the live XML sitemap. All 3 returned the expected HTML and canonical URL.
 
 ## How it is built
 

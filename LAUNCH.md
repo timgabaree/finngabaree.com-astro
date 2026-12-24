@@ -1,5 +1,7 @@
 # Launch verification — October 28, 2026
 
+> December 23, 2026. Historical launch record. Use the current site guide for today’s routes, search checks and release boundaries. [Design notes](docs/SITE.md) · [Page guide](docs/PAGES.md)
+
 Account, deployment, and email-event identifiers, origin addresses, and machine-specific paths are shown as placeholders where applicable. Use your own configuration and backup records for actual values; placeholders are not deployable values.
 
 Status: live on Cloudflare at https://finngabaree.com and https://www.finngabaree.com; www and HTTP redirect to the HTTPS apex while preserving paths and queries.
