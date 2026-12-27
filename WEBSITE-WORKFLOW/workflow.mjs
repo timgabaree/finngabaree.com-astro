@@ -122,6 +122,7 @@ export async function runWorkflow(root, step, options = {}) {
     assert.ok(fs.existsSync(path.join(root, 'node_modules/wrangler/bin/wrangler.js')), 'Install dependencies first: nvm use && npm ci');
     for (const args of config.checks) npm(...args);
     validateBuild(root, config);
+    run(process.execPath, ['WEBSITE-WORKFLOW/metadata.mjs', 'dist-production', config.domain]);
     cf(['versions', 'upload', '--dry-run', '--outdir', 'worker-build/workflow']);
     console.log('\nChecks passed. Production files are prepared; nothing has been uploaded or published.');
   }
@@ -202,6 +203,7 @@ export async function runWorkflow(root, step, options = {}) {
       console.log('Confirmed Cloudflare version ' + receipt.version + ' at 100% traffic.');
     } else console.log('No local publication receipt yet: checking live content, not claiming a particular deployed version.');
     await verifyLive(root, config);
+    run(process.execPath, ['WEBSITE-WORKFLOW/metadata.mjs', 'dist-production', config.domain, '--live']);
     for (const args of config.liveChecks ?? []) {
       if (args[0] === 'npm') npm(...args.slice(1));
       else run(process.execPath, args);
